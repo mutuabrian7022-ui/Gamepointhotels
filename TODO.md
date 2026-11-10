@@ -10,6 +10,7 @@
 - [x] Include a hotel experience section framing accommodation, comfort, service, and the broader stay.
 - [x] Add contact and location information with address, phone, opening details, and directions cues.
 - [x] Make the reservation/contact flow discoverable from key sections and support a lightweight booking interaction.
+- [x] Add the supplied guest reviews for Michaelson, David Ndung'u, David Njihia, and Mildred Cherono, including their ratings, dates, quotes, and the owner response.
 - [x] Ensure mobile-friendly navigation, accessible structure, and polished responsive layouts.
 
 ## Validation and delivery
