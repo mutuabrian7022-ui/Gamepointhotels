@@ -15,4 +15,4 @@
 ## Validation and delivery
 - [x] Serve a synchronized `/manus-routes.json` route manifest for the home page.
 - [x] Verify the site runs on the configured preview port and complete a responsive visual check.
-- [ ] Commit the intended files and confirm the resulting checkpoint.
+- [x] Commit the intended files and confirm the resulting checkpoint.
