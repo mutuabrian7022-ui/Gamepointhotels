@@ -70,12 +70,90 @@ bookingForm?.addEventListener('submit', (event) => {
   formSuccess.hidden = false;
 });
 
-// Gallery lightbox
+// Ordered gallery carousel + lightbox
+const galleryCarousel = document.querySelector('[data-gallery-carousel]');
+const galleryTrack = document.querySelector('[data-gallery-track]');
+const galleryPrev = document.querySelector('[data-gallery-prev]');
+const galleryNext = document.querySelector('[data-gallery-next]');
+const galleryCurrent = document.querySelector('[data-gallery-current]');
 const lightbox = document.querySelector('#lightbox');
 const lightboxImage = document.querySelector('#lightbox-image');
 const lightboxCaption = document.querySelector('#lightbox-caption');
 const galleryItems = document.querySelectorAll('.gallery-item');
 const closeLightboxButtons = document.querySelectorAll('.js-close-lightbox');
+let galleryIndex = 0;
+let galleryTimer;
+let galleryPointerStart = 0;
+let galleryPointerDelta = 0;
+let galleryDragDistance = 0;
+let galleryIsDragging = false;
+function galleryStep() {
+  if (!galleryItems[0] || !galleryTrack) return 0;
+  const gap = parseFloat(window.getComputedStyle(galleryTrack).columnGap || window.getComputedStyle(galleryTrack).gap || '0');
+  return galleryItems[0].getBoundingClientRect().width + gap;
+}
+function updateGalleryProgress() {
+  if (galleryCurrent) galleryCurrent.textContent = String(galleryIndex + 1).padStart(2, '0');
+}
+function moveGallery(direction) {
+  if (!galleryTrack || !galleryItems.length) return;
+  galleryIndex = Math.max(0, Math.min(galleryItems.length - 1, galleryIndex + direction));
+  galleryTrack.scrollTo({ left: galleryIndex * galleryStep(), behavior: 'smooth' });
+  updateGalleryProgress();
+}
+function startGalleryAutoplay() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.clearInterval(galleryTimer);
+  galleryTimer = window.setInterval(() => {
+    const nextIndex = galleryIndex >= galleryItems.length - 1 ? 0 : galleryIndex + 1;
+    galleryIndex = nextIndex;
+    galleryTrack?.scrollTo({ left: nextIndex * galleryStep(), behavior: 'smooth' });
+    updateGalleryProgress();
+  }, 3600);
+}
+function pauseGalleryAutoplay() { window.clearInterval(galleryTimer); }
+galleryPrev?.addEventListener('click', () => moveGallery(-1));
+galleryNext?.addEventListener('click', () => moveGallery(1));
+galleryCarousel?.addEventListener('mouseenter', pauseGalleryAutoplay);
+galleryCarousel?.addEventListener('mouseleave', startGalleryAutoplay);
+galleryCarousel?.addEventListener('focusin', pauseGalleryAutoplay);
+galleryCarousel?.addEventListener('focusout', startGalleryAutoplay);
+galleryTrack?.addEventListener('pointerdown', (event) => {
+  galleryIsDragging = true;
+  galleryPointerStart = event.clientX;
+  galleryPointerDelta = 0;
+  galleryDragDistance = 0;
+  galleryTrack.classList.add('is-dragging');
+  pauseGalleryAutoplay();
+  galleryTrack.setPointerCapture?.(event.pointerId);
+});
+galleryTrack?.addEventListener('pointermove', (event) => {
+  if (!galleryIsDragging) return;
+  galleryPointerDelta = event.clientX - galleryPointerStart;
+  galleryDragDistance += galleryPointerDelta;
+  galleryTrack.scrollLeft -= galleryPointerDelta;
+  galleryPointerStart = event.clientX;
+});
+galleryTrack?.addEventListener('pointerup', () => {
+  if (!galleryIsDragging) return;
+  galleryIsDragging = false;
+  galleryTrack.classList.remove('is-dragging');
+  if (Math.abs(galleryDragDistance) > 35) moveGallery(galleryDragDistance < 0 ? 1 : -1);
+  else galleryTrack.scrollTo({ left: galleryIndex * galleryStep(), behavior: 'smooth' });
+  startGalleryAutoplay();
+});
+galleryTrack?.addEventListener('pointercancel', () => {
+  galleryIsDragging = false;
+  galleryTrack.classList.remove('is-dragging');
+  startGalleryAutoplay();
+});
+galleryTrack?.addEventListener('scroll', () => {
+  if (galleryIsDragging || !galleryStep()) return;
+  galleryIndex = Math.max(0, Math.min(galleryItems.length - 1, Math.round(galleryTrack.scrollLeft / galleryStep())));
+  updateGalleryProgress();
+}, { passive: true });
+updateGalleryProgress();
+startGalleryAutoplay();
 function openLightbox(item) {
   if (!lightbox || !lightboxImage) return;
   lightboxImage.src = item.dataset.image;
