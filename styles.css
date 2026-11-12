@@ -156,7 +156,7 @@ h2 { font-size: clamp(48px, 6vw, 78px); margin: 0; }
 .gallery-heading { display: flex; justify-content: space-between; align-items: end; margin: 40px 0 55px; padding-left: 9%; }
 .gallery-heading p { max-width: 245px; color: #70786f; font-size: 12px; margin: 0 4% 5px 0; }
 .gallery-carousel { position: relative; overflow: hidden; }
-.gallery-grid { display: flex; gap: 15px; overflow-x: auto; padding: 0 0 12px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; user-select: none; touch-action: pan-y; }
+.gallery-grid { display: flex; gap: 15px; overflow-x: auto; padding: 0 0 12px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; user-select: none; touch-action: auto; -webkit-overflow-scrolling: touch; }
 .gallery-grid::-webkit-scrollbar { display: none; }
 .gallery-grid.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .gallery-item { position: relative; flex: 0 0 clamp(250px, 31vw, 390px); aspect-ratio: 1.18 / 1; border: 0; padding: 0; overflow: hidden; background: var(--sand); scroll-snap-align: start; }

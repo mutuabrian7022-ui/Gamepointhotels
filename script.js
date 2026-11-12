@@ -123,6 +123,7 @@ galleryCarousel?.addEventListener('mouseleave', startGalleryAutoplay);
 galleryCarousel?.addEventListener('focusin', pauseGalleryAutoplay);
 galleryCarousel?.addEventListener('focusout', startGalleryAutoplay);
 galleryTrack?.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'touch') return;
   galleryIsDragging = true;
   galleryPointerStart = event.clientX;
   galleryPointerDelta = 0;
@@ -132,7 +133,7 @@ galleryTrack?.addEventListener('pointerdown', (event) => {
   galleryTrack.setPointerCapture?.(event.pointerId);
 });
 galleryTrack?.addEventListener('pointermove', (event) => {
-  if (!galleryIsDragging) return;
+  if (event.pointerType === 'touch' || !galleryIsDragging) return;
   galleryPointerDelta = event.clientX - galleryPointerStart;
   galleryDragDistance += galleryPointerDelta;
   galleryTrack.scrollLeft -= galleryPointerDelta;
@@ -147,10 +148,19 @@ galleryTrack?.addEventListener('pointerup', () => {
   startGalleryAutoplay();
 });
 galleryTrack?.addEventListener('pointercancel', () => {
+  if (!galleryIsDragging) return;
   galleryIsDragging = false;
   galleryTrack.classList.remove('is-dragging');
   startGalleryAutoplay();
 });
+galleryTrack?.addEventListener('touchstart', pauseGalleryAutoplay, { passive: true });
+galleryTrack?.addEventListener('touchend', () => {
+  if (!galleryStep()) return;
+  galleryIndex = Math.max(0, Math.min(galleryItems.length - 1, Math.round(galleryTrack.scrollLeft / galleryStep())));
+  galleryTrack.scrollTo({ left: galleryIndex * galleryStep(), behavior: 'smooth' });
+  updateGalleryProgress();
+  startGalleryAutoplay();
+}, { passive: true });
 galleryTrack?.addEventListener('scroll', () => {
   if (galleryIsDragging || !galleryStep()) return;
   galleryIndex = Math.max(0, Math.min(galleryItems.length - 1, Math.round(galleryTrack.scrollLeft / galleryStep())));
