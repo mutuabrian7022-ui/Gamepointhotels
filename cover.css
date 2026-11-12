@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+  background: #1f3029;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #1f3029;
+}
+
+body {
+  overflow: hidden;
+}
+
+.cover-link {
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  place-items: center;
+  cursor: pointer;
+}
+
+.cover-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-aspect-ratio: 4 / 5) {
+  .cover-link img {
+    object-fit: contain;
+  }
+}
