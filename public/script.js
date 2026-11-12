@@ -34,8 +34,12 @@ if ('IntersectionObserver' in window) {
 const menuTabs = document.querySelectorAll('.menu-tabs button');
 const menuItems = document.querySelectorAll('.menu-item');
 menuTabs.forEach((tab) => tab.addEventListener('click', () => {
-  menuTabs.forEach((item) => item.classList.remove('active'));
+  menuTabs.forEach((item) => {
+    item.classList.remove('active');
+    item.setAttribute('aria-selected', 'false');
+  });
   tab.classList.add('active');
+  tab.setAttribute('aria-selected', 'true');
   const category = tab.dataset.menu;
   menuItems.forEach((item) => {
     item.hidden = category !== 'all' && item.dataset.category !== category;

@@ -26,7 +26,7 @@
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span><b>Menu</b></button>
+      <button class="menu-toggle" type="button" aria-label="Toggle mobile navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span><b>Menu</b></button>
       <a class="button button-small header-cta" href="#reserve">Book a table <span aria-hidden="true">↗</span></a>
     </header>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
@@ -75,7 +75,7 @@
         <div class="menu-layout">
           <div class="menu-image reveal"><img src="/images/gamepoint-32.jpg" alt="Golden rice and chicken dish" /><span class="menu-image-note">Chef's table<br /><strong>01 / 04</strong></span></div>
           <div class="menu-list reveal reveal-delay">
-            <div class="menu-tabs" role="tablist" aria-label="Menu categories"><button class="active" type="button" data-menu="all">All day</button><button type="button" data-menu="plates">Plates</button><button type="button" data-menu="share">To share</button></div>
+            <div class="menu-tabs" role="tablist" aria-label="Menu categories"><button class="active" type="button" role="tab" aria-selected="true" data-menu="all">All day</button><button type="button" role="tab" aria-selected="false" data-menu="plates">Plates</button><button type="button" role="tab" aria-selected="false" data-menu="share">To share</button></div>
             <article class="menu-item" data-category="plates"><div><span class="dish-number">01</span><h3>Gamepoint chicken & chips</h3><p>Juicy grilled chicken, crisp fries, garden herbs & house chilli.</p></div><strong>KES 12,000</strong></article>
             <article class="menu-item" data-category="plates"><div><span class="dish-number">02</span><h3>Sunset rice bowl</h3><p>Fragrant rice, roasted vegetables, tender chicken & fresh greens.</p></div><strong>KES 10,500</strong></article>
             <article class="menu-item" data-category="share"><div><span class="dish-number">03</span><h3>Golden samosas</h3><p>Hand-folded, crunchy and served warm with a bright tomato dip.</p></div><strong>KES 6,500</strong></article>
@@ -191,7 +191,7 @@
     <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
       <div class="modal-backdrop js-close-booking"></div><div class="modal-card"><button class="modal-close js-close-booking" type="button" aria-label="Close booking form">×</button><p class="eyebrow"><span></span> Gamepoint Hotels</p><h2 id="booking-title">Reserve your<br /><em>good time.</em></h2><p class="modal-intro">Tell us when you would like to join us and we will keep a table warm.</p><form id="booking-form"><label>Name<input name="name" required placeholder="Your name" /></label><div class="form-row"><label>Date<input name="date" type="date" required /></label><label>Guests<select name="guests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label></div><label>Occasion<select name="occasion"><option>Just because</option><option>Lunch with friends</option><option>Birthday</option><option>Business dinner</option></select></label><button class="button" type="submit">Request reservation <span aria-hidden="true">↗</span></button><p class="form-note">For same-day bookings, please call <a href="tel:+250788000000">+250 788 000 000</a>.</p></form><div class="form-success" hidden><span class="success-mark">✓</span><h3>We’ve got your request.</h3><p>Thanks for choosing Gamepoint. Our team will be in touch shortly to confirm your table.</p><button class="button js-close-booking" type="button">Done <span aria-hidden="true">↗</span></button></div></div>
     </div>
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" hidden><div class="modal-backdrop js-close-lightbox"></div><div class="lightbox-inner"><button class="modal-close js-close-lightbox" type="button" aria-label="Close image">×</button><img id="lightbox-image" src="" alt="" /><p id="lightbox-caption"></p></div></div>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" hidden><div class="modal-backdrop js-close-lightbox"></div><div class="lightbox-inner"><button class="modal-close js-close-lightbox" type="button" aria-label="Close image">×</button><img id="lightbox-image" src="" alt="Selected gallery image" /><p id="lightbox-caption"></p></div></div>
     <script src="/script.js"></script>
   </body>
 </html>
