@@ -59,9 +59,12 @@ let menuTimer;
 function updateMenuSlide() {
   if (!menuTrack) return;
   menuTrack.style.transform = `translateX(-${menuSlideIndex * 100}%)`;
-  menuTrack.querySelectorAll('.menu-slide').forEach((slide, index) => {
+  const slides = menuTrack.querySelectorAll('.menu-slide');
+  slides.forEach((slide, index) => {
     slide.setAttribute('aria-hidden', String(index !== menuSlideIndex));
   });
+  const activeSlide = slides[menuSlideIndex];
+  if (activeSlide) menuTrack.style.height = `${activeSlide.scrollHeight}px`;
   if (menuCurrent) menuCurrent.textContent = String(menuSlideIndex + 1).padStart(2, '0');
 }
 function moveMenuSlide(direction) {
