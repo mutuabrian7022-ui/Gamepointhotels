@@ -46,6 +46,47 @@ menuTabs.forEach((tab) => tab.addEventListener('click', () => {
   });
 }));
 
+// Original menu category slider
+const menuCarousel = document.querySelector('[data-menu-carousel]');
+const menuTrack = document.querySelector('[data-menu-track]');
+const menuPrev = document.querySelector('[data-menu-prev]');
+const menuNext = document.querySelector('[data-menu-next]');
+const menuCurrent = document.querySelector('[data-menu-current]');
+const menuCategories = ['drinks', 'main', 'bar'];
+let menuSlideIndex = 0;
+let menuTouchStart = 0;
+function updateMenuSlide() {
+  if (!menuTrack) return;
+  menuTrack.style.transform = `translateX(-${menuSlideIndex * 100}%)`;
+  menuTrack.querySelectorAll('.menu-slide').forEach((slide, index) => {
+    slide.setAttribute('aria-hidden', String(index !== menuSlideIndex));
+  });
+  if (menuCurrent) menuCurrent.textContent = String(menuSlideIndex + 1).padStart(2, '0');
+}
+function moveMenuSlide(direction) {
+  menuSlideIndex = (menuSlideIndex + direction + menuCategories.length) % menuCategories.length;
+  updateMenuSlide();
+}
+if (menuCarousel && menuTrack) {
+  const groupedNodes = menuCategories.map((category) => {
+    const slide = document.createElement('div');
+    slide.className = 'menu-slide';
+    slide.dataset.menuSlide = category;
+    [...menuTrack.children].filter((node) => node.dataset.category === category).forEach((node) => slide.append(node));
+    return slide;
+  });
+  menuTrack.replaceChildren(...groupedNodes);
+  menuTrack.classList.add('is-ready');
+  menuPrev?.addEventListener('click', () => moveMenuSlide(-1));
+  menuNext?.addEventListener('click', () => moveMenuSlide(1));
+  menuCarousel.addEventListener('touchstart', (event) => { menuTouchStart = event.changedTouches[0].clientX; }, { passive: true });
+  menuCarousel.addEventListener('touchend', (event) => {
+    const distance = event.changedTouches[0].clientX - menuTouchStart;
+    if (Math.abs(distance) > 40) moveMenuSlide(distance < 0 ? 1 : -1);
+  }, { passive: true });
+  updateMenuSlide();
+}
+
 // Booking modal
 const bookingModal = document.querySelector('#booking-modal');
 const bookingForm = document.querySelector('#booking-form');

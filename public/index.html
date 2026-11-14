@@ -71,10 +71,12 @@
 
       <section class="menu-section section-shell" id="menu" aria-labelledby="menu-title">
         <div class="section-kicker light reveal"><span>02</span><span class="line"></span><span>From the original menu</span></div>
-        <div class="menu-heading reveal"><div><h2 id="menu-title">Eat like you<br /><em>mean it.</em></h2></div><p>The full Gamepoint Hotels menu, transcribed from the original menu document — from morning tea and Kenyan comfort food to bar favourites.</p></div>
+        <div class="menu-heading reveal"><div><h2 id="menu-title">Eat like you<br /><em>mean it.</em></h2></div><p>The full Gamepoint Hotels menu, transcribed from the original menu document. Swipe sideways to explore every category.</p></div>
         <div class="menu-layout">
           <div class="menu-image reveal"><img src="/images/gamepoint-32.jpg" alt="Golden rice and chicken dish" /><span class="menu-image-note">Gamepoint Hotels<br /><strong>MENU · KENYA</strong></span></div>
           <div class="menu-list">
+            <div class="menu-carousel" data-menu-carousel aria-label="Gamepoint menu categories">
+              <div class="menu-carousel-track" data-menu-track>
             <div class="menu-group-label" data-category="drinks">Drinks · Beverages</div>
             <article class="menu-item" data-category="drinks"><div><span class="dish-number">01</span><h3>Tea Masala</h3></div><strong>KSH 100</strong></article>
             <article class="menu-item" data-category="drinks"><div><span class="dish-number">02</span><h3>Milk mug</h3></div><strong>KSH 100</strong></article>
@@ -173,6 +175,13 @@
             <article class="menu-item" data-category="bar"><div><span class="dish-number">44</span><h3>Red bull</h3></div><strong>KSH 350</strong></article>
             <article class="menu-item" data-category="bar"><div><span class="dish-number">45</span><h3>Monster</h3></div><strong>KSH 350</strong></article>
 
+              </div>
+              <div class="menu-carousel-controls">
+                <button class="menu-carousel-control" type="button" data-menu-prev aria-label="Show previous menu category">←</button>
+                <div class="menu-carousel-progress" aria-live="polite"><span data-menu-current>01</span><span class="menu-carousel-progress-line"></span><span>03</span></div>
+                <button class="menu-carousel-control" type="button" data-menu-next aria-label="Show next menu category">→</button>
+              </div>
+            </div>
             <a class="text-link light-link" href="#reserve">Reserve your table <span aria-hidden="true">↗</span></a>
           </div>
         </div>
