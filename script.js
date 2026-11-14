@@ -52,6 +52,8 @@ const menuTrack = document.querySelector('[data-menu-track]');
 const menuPrev = document.querySelector('[data-menu-prev]');
 const menuNext = document.querySelector('[data-menu-next]');
 const menuCurrent = document.querySelector('[data-menu-current]');
+const menuImage = document.querySelector('[data-menu-image]');
+const menuImageElement = menuImage?.querySelector('img');
 const menuCategories = ['drinks', 'main', 'bar'];
 let menuSlideIndex = 0;
 let menuTouchStart = 0;
@@ -65,6 +67,18 @@ function updateMenuSlide() {
   });
   const activeSlide = slides[menuSlideIndex];
   if (activeSlide) menuTrack.style.height = `${activeSlide.scrollHeight}px`;
+  const activeCategory = menuCategories[menuSlideIndex];
+  const nextImage = menuImage?.dataset[`menuImage${activeCategory[0].toUpperCase()}${activeCategory.slice(1)}`];
+  if (menuImage && menuImageElement && nextImage && menuImageElement.getAttribute('src') !== nextImage) {
+    menuImage.classList.add('is-changing');
+    window.setTimeout(() => {
+      menuImageElement.src = nextImage;
+      menuImageElement.alt = activeCategory === 'drinks'
+        ? 'Assorted soft drinks at Gamepoint Hotels'
+        : activeCategory === 'main' ? 'A plated chicken meal at Gamepoint Hotels' : 'Bar bottles at Gamepoint Hotels';
+      menuImage.classList.remove('is-changing');
+    }, 180);
+  }
   if (menuCurrent) menuCurrent.textContent = String(menuSlideIndex + 1).padStart(2, '0');
 }
 function moveMenuSlide(direction) {
