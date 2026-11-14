@@ -55,6 +55,7 @@ const menuCurrent = document.querySelector('[data-menu-current]');
 const menuCategories = ['drinks', 'main', 'bar'];
 let menuSlideIndex = 0;
 let menuTouchStart = 0;
+let menuTimer;
 function updateMenuSlide() {
   if (!menuTrack) return;
   menuTrack.style.transform = `translateX(-${menuSlideIndex * 100}%)`;
@@ -67,6 +68,12 @@ function moveMenuSlide(direction) {
   menuSlideIndex = (menuSlideIndex + direction + menuCategories.length) % menuCategories.length;
   updateMenuSlide();
 }
+function startMenuAutoplay() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.clearInterval(menuTimer);
+  menuTimer = window.setInterval(() => moveMenuSlide(1), 5000);
+}
+function pauseMenuAutoplay() { window.clearInterval(menuTimer); }
 if (menuCarousel && menuTrack) {
   const groupedNodes = menuCategories.map((category) => {
     const slide = document.createElement('div');
@@ -79,12 +86,18 @@ if (menuCarousel && menuTrack) {
   menuTrack.classList.add('is-ready');
   menuPrev?.addEventListener('click', () => moveMenuSlide(-1));
   menuNext?.addEventListener('click', () => moveMenuSlide(1));
-  menuCarousel.addEventListener('touchstart', (event) => { menuTouchStart = event.changedTouches[0].clientX; }, { passive: true });
+  menuCarousel.addEventListener('mouseenter', pauseMenuAutoplay);
+  menuCarousel.addEventListener('mouseleave', startMenuAutoplay);
+  menuCarousel.addEventListener('focusin', pauseMenuAutoplay);
+  menuCarousel.addEventListener('focusout', startMenuAutoplay);
+  menuCarousel.addEventListener('touchstart', (event) => { pauseMenuAutoplay(); menuTouchStart = event.changedTouches[0].clientX; }, { passive: true });
   menuCarousel.addEventListener('touchend', (event) => {
     const distance = event.changedTouches[0].clientX - menuTouchStart;
     if (Math.abs(distance) > 40) moveMenuSlide(distance < 0 ? 1 : -1);
+    startMenuAutoplay();
   }, { passive: true });
   updateMenuSlide();
+  startMenuAutoplay();
 }
 
 // Booking modal
