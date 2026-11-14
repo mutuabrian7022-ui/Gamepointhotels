@@ -32,7 +32,7 @@ if ('IntersectionObserver' in window) {
 
 // Menu category tabs
 const menuTabs = document.querySelectorAll('.menu-tabs button');
-const menuItems = document.querySelectorAll('.menu-item');
+const menuItems = document.querySelectorAll('.menu-item, .menu-group-label');
 menuTabs.forEach((tab) => tab.addEventListener('click', () => {
   menuTabs.forEach((item) => {
     item.classList.remove('active');
