@@ -46,6 +46,9 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .button-small { padding: 11px 13px 11px 15px; gap: 14px; font-size: 10px; }
 .button-cream { background: var(--cream); color: var(--pine); }
 .button-cream:hover { background: white; }
+.whatsapp-float { position: fixed; right: 18px; bottom: 18px; z-index: 12; display: inline-flex; align-items: center; gap: 8px; padding: 13px 16px; border-radius: 999px; background: #25d366; color: #082116; box-shadow: 0 10px 24px rgba(8, 33, 22, .24); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.whatsapp-float:hover { background: #42e47d; color: #082116; transform: translateY(-3px); box-shadow: 0 14px 28px rgba(8, 33, 22, .3); }
+.whatsapp-float > span:first-child { display: grid; width: 18px; height: 18px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 14px; line-height: 1; }
 .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); padding: 6px 0; align-items: center; gap: 5px; }
 .menu-toggle span { display: block; width: 16px; height: 1px; background: var(--ink); }
 .menu-toggle b { display: none; font-size: 11px; font-weight: 500; }
@@ -315,6 +318,7 @@ h2 { font-size: clamp(48px, 6vw, 78px); margin: 0; }
   .menu-item p { font-size: 11px; line-height: 1.4; }
   .menu-item > strong { font-size: 10px; }
   .menu-carousel-controls { margin-top: 18px; }
+  .whatsapp-float { right: 14px; bottom: 14px; padding: 12px 14px; }
   .stay { display: flex; flex-direction: column; gap: 50px; padding-top: 78px; padding-bottom: 90px; align-items: stretch; }
   .stay-copy h2 { font-size: 57px; margin-top: 35px; }
   .stay-cards { min-height: 510px; }
