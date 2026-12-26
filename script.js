@@ -120,11 +120,13 @@ if (menuCarousel && menuTrack) {
 // Booking modal
 const bookingModal = document.querySelector('#booking-modal');
 const bookingForm = document.querySelector('#booking-form');
-const formSuccess = document.querySelector('.form-success');
 const openBookingButtons = document.querySelectorAll('.js-open-booking');
 const closeBookingButtons = document.querySelectorAll('.js-close-booking');
-const dateField = document.querySelector('input[type="date"]');
-if (dateField) dateField.min = new Date().toISOString().split('T')[0];
+const dateField = bookingForm?.querySelector('input[type="date"]');
+if (dateField) {
+  const now = new Date();
+  dateField.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
 
 function openBooking() {
   if (!bookingModal) return;
@@ -141,8 +143,18 @@ openBookingButtons.forEach((button) => button.addEventListener('click', openBook
 closeBookingButtons.forEach((button) => button.addEventListener('click', closeBooking));
 bookingForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  bookingForm.hidden = true;
-  formSuccess.hidden = false;
+  if (!bookingForm.reportValidity()) return;
+  const data = new FormData(bookingForm);
+  const message = [
+    'Hello Gamepoint Hotels, I would like to request a table reservation.',
+    `Name: ${data.get('name').trim()}`,
+    `Date: ${data.get('date')}`,
+    `Time: ${data.get('time')}`,
+    `Guests: ${data.get('guests')}`,
+    `Occasion: ${data.get('occasion')}`,
+    'Please let me know if this reservation is available. Thank you.'
+  ].join('\n');
+  window.location.assign(`https://wa.me/254184296556?text=${encodeURIComponent(message)}`);
 });
 
 // Ordered gallery carousel + lightbox
