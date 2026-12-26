@@ -11,6 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=kenya-contact-1" />
+    <style>
+      .welcome-cover { min-height: min(78vh, 760px); padding: 24px 16px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #faf9f5; }
+      .welcome-cover img { display: block; max-width: min(100%, 1024px); width: auto; max-height: 62vh; height: auto; object-fit: contain; }
+      .welcome-cover-link { color: #0e4a35; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 12px 16px; }
+      .welcome-cover-link:focus-visible { outline: 2px solid #0e4a35; outline-offset: 3px; }
+      @media (max-width: 600px) { .welcome-cover { min-height: 68vh; } .welcome-cover img { width: 100%; } }
+    </style>
   </head>
   <body>
     <div class="announcement"><span>Gamepoint Hotels</span><span>Relax · Play · Meet</span><a href="#contact">Find us in Kenya <span aria-hidden="true">↗</span></a></div>
@@ -36,7 +43,11 @@
     </nav>
 
     <main>
-      <section class="hero section-shell" aria-labelledby="hero-title">
+      <section class="welcome-cover" aria-label="Welcome to Gamepoint Hotels">
+        <img src="/images/gamepoint-welcome.jpg" alt="Gamepoint Hotels. Relax, Play, Meet." width="1024" height="682" fetchpriority="high" />
+        <a class="welcome-cover-link" href="#discover">Explore Gamepoint <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="hero section-shell" id="discover" aria-labelledby="hero-title">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span></span> A place to linger</p>
           <h1 id="hero-title">Stay for the<br /><em>good part.</em></h1>
